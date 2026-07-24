@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ticketAPI } from '../services/api';
 import '../styles/list.css';
 
@@ -10,11 +10,7 @@ function TicketList({ title, role }) {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchTickets();
-  }, [role, filter]);
-
-  const fetchTickets = async () => {
+  const fetchTickets = useCallback(async () => {
     try {
       setLoading(true);
       const params = { role };
@@ -26,7 +22,11 @@ function TicketList({ title, role }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [role, filter]);
+
+  useEffect(() => {
+    fetchTickets();
+  }, [fetchTickets]);
 
   const getStatusColor = (status) => {
     const colors = {

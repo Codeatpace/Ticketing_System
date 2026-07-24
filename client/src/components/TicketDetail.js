@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ticketAPI } from '../services/api';
 import '../styles/detail.css';
@@ -16,13 +16,7 @@ function TicketDetail() {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const userData = localStorage.getItem('user');
-    if (userData) setUser(JSON.parse(userData));
-    fetchTicketDetails();
-  }, [id]);
-
-  const fetchTicketDetails = async () => {
+  const fetchTicketDetails = useCallback(async () => {
     try {
       setLoading(true);
       const response = await ticketAPI.getTicketById(id);
@@ -36,7 +30,13 @@ function TicketDetail() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    const userData = localStorage.getItem('user');
+    if (userData) setUser(JSON.parse(userData));
+    fetchTicketDetails();
+  }, [fetchTicketDetails]);
 
   const handleAddComment = async (e) => {
     e.preventDefault();
