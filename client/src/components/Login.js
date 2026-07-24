@@ -16,6 +16,7 @@ function Login() {
     setLoading(true);
 
     try {
+      console.log("Login trial")
       const response = await authAPI.login({ email, password });
       localStorage.setItem('token', response.data.token);
       localStorage.setItem('user', JSON.stringify(response.data.user));

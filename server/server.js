@@ -59,11 +59,12 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 8000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/ticket_system';
 
 const startServer = async () => {
   try {
+    console.log(process.env.MONGODB_URI)
     console.log('🔧 Initializing Ticket System Server...');
 
     await connectDB(MONGODB_URI);
