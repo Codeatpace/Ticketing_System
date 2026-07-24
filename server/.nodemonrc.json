@@ -1,0 +1,18 @@
+{
+  "watch": [
+    "."
+  ],
+  "ignore": [
+    "node_modules",
+    ".git",
+    "logs",
+    "*.log"
+  ],
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "ext": "js",
+  "exec": "node server.js",
+  "delay": 500,
+  "verbose": false
+}
